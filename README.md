@@ -29,13 +29,15 @@ The Velox contracts handle the on-chain logic. The scheduler handles the timing.
 ### Stream Management
 
 #### `<CreateStreamForm />`
-A complete form for creating a new payment stream. Handles wallet connection, input validation, token selection, and contract invocation.
+A form for creating a new payment stream: recipient, token, rate, total funded, and start/end time, with validation and a loading state. Submits via a `client` you provide and a `senderPublicKey` for the already-connected wallet — like every other interaction in this library, connecting the wallet itself is up to your app (see `useWallet`), not this component.
 
 **Props:**
+- `client` — a `VeloxClient` instance
+- `senderPublicKey` — the connected wallet's public key, used as the stream's sender
 - `onSuccess(streamId)` — callback when stream is created
-- `onError(error)` — callback on failure
-- `defaultToken` — pre-select a token (e.g., USDC)
-- `theme` — light | dark
+- `onError(error)` — callback on failure (validation or submission)
+- `defaultToken` — pre-fill the token field (e.g., a USDC contract address)
+- `theme` — `light` | `dark`, forces this form's own theme regardless of the page's
 
 ---
 
@@ -380,7 +382,7 @@ This repository is part of the **Velox** open-source project built on the Stella
       (getStream, getClaimableBalance, getSchedule, getStreamsByAddress), and
       all writes (withdrawFromStream, cancelStream, cancelSchedule,
       createStream, createRecurringPayment) are done
-- [ ] `CreateStreamForm` component
+- [x] `CreateStreamForm` component
 - [x] `StreamCard` component
 - [ ] `StreamDashboard` component
 - [x] `StreamProgressBar` component (animated)

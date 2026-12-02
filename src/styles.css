@@ -410,3 +410,76 @@
   color: var(--velox-color-text-muted);
   white-space: nowrap;
 }
+
+/* ── CreateStreamForm ─────────────────────────────────────────────────────── */
+
+.velox-create-stream-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 24rem;
+  padding: 1rem;
+  background: var(--velox-color-bg);
+  color: var(--velox-color-text);
+  border: 1px solid var(--velox-color-border);
+  border-radius: var(--velox-radius);
+  font-family: var(--velox-font);
+}
+
+/*
+ * The global dark-mode rules above only flip at :root, so a form's own
+ * theme prop (forcing a theme regardless of the page's) needs its own
+ * selector rather than relying on an ancestor's data-theme.
+ */
+.velox-create-stream-form[data-theme='dark'] {
+  --velox-color-bg: #111827;
+  --velox-color-bg-subtle: #1f2937;
+  --velox-color-text: #f9fafb;
+  --velox-color-text-muted: #9ca3af;
+  --velox-color-border: #374151;
+  --velox-color-primary: #818cf8;
+  --velox-color-primary-text: #111827;
+  --velox-color-danger: #f87171;
+}
+
+.velox-create-stream-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.velox-create-stream-form__field label {
+  font-size: 0.875rem;
+  color: var(--velox-color-text-muted);
+}
+
+.velox-create-stream-form__field input {
+  padding: 0.5rem 0.625rem;
+  background: var(--velox-color-bg-subtle);
+  color: var(--velox-color-text);
+  border: 1px solid var(--velox-color-border);
+  border-radius: var(--velox-radius);
+  font: inherit;
+}
+
+.velox-create-stream-form__error {
+  color: var(--velox-color-danger);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.velox-create-stream-form button {
+  padding: 0.625rem 1rem;
+  background: var(--velox-color-primary);
+  color: var(--velox-color-primary-text);
+  border: none;
+  border-radius: var(--velox-radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.velox-create-stream-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

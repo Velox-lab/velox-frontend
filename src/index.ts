@@ -8,10 +8,12 @@ export { StreamCard } from './components/StreamCard/StreamCard';
 export { TransactionStatus } from './components/TransactionStatus/TransactionStatus';
 export type { TxState } from './components/TransactionStatus/TransactionStatus';
 export { RecurringPaymentList } from './components/RecurringPaymentList/RecurringPaymentList';
+export { CreateStreamForm } from './components/CreateStreamForm/CreateStreamForm';
 
 // ── Hooks ─────────────────────────────────────────────────────────────────────
 export { useWallet } from './hooks/useWallet';
 export { useStream } from './hooks/useStream';
+export { useCreateStream } from './hooks/useCreateStream';
 export { useStreamList } from './hooks/useStreamList';
 export { useScheduleList } from './hooks/useScheduleList';
 export { useClaimableBalance } from './hooks/useClaimableBalance';
