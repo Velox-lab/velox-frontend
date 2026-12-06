@@ -42,12 +42,14 @@ A form for creating a new payment stream: recipient, token, rate, total funded, 
 ---
 
 #### `<StreamDashboard />`
-Displays all active, completed, and cancelled streams for the connected wallet. Shows real-time claimable balance.
+Displays all of a wallet's streams as `StreamCard`s, with tabs to filter by direction.
 
 **Props:**
-- `walletAddress` — the account to display streams for
+- `streams` — the streams to display (pairs with `useStreamList`, which fetches them)
+- `walletAddress` — not used for fetching; tells incoming streams (this wallet is the recipient) apart from outgoing ones (this wallet is the sender) for the filter tabs
+- `isLoading`
 - `onStreamSelect(streamId)` — callback when user selects a stream
-- `filter` — `all` | `incoming` | `outgoing`
+- `assetCode`
 
 ---
 
@@ -384,7 +386,7 @@ This repository is part of the **Velox** open-source project built on the Stella
       createStream, createRecurringPayment) are done
 - [x] `CreateStreamForm` component
 - [x] `StreamCard` component
-- [ ] `StreamDashboard` component
+- [x] `StreamDashboard` component
 - [x] `StreamProgressBar` component (animated)
 - [x] `RecurringPaymentList` component
 - [x] `TransactionStatus` component

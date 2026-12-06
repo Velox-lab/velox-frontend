@@ -9,6 +9,7 @@ export { TransactionStatus } from './components/TransactionStatus/TransactionSta
 export type { TxState } from './components/TransactionStatus/TransactionStatus';
 export { RecurringPaymentList } from './components/RecurringPaymentList/RecurringPaymentList';
 export { CreateStreamForm } from './components/CreateStreamForm/CreateStreamForm';
+export { StreamDashboard } from './components/StreamDashboard/StreamDashboard';
 
 // ── Hooks ─────────────────────────────────────────────────────────────────────
 export { useWallet } from './hooks/useWallet';
