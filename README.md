@@ -382,8 +382,8 @@ This repository is part of the **Velox** open-source project built on the Stella
 - [x] `useWallet` hook
 - [x] `VeloxClient` — contract interaction layer. Wallet connection, all reads
       (getStream, getClaimableBalance, getSchedule, getStreamsByAddress), and
-      all writes (withdrawFromStream, cancelStream, cancelSchedule,
-      createStream, createRecurringPayment) are done
+      all writes (withdrawFromStream, cancelStream, pauseStream, resumeStream,
+      cancelSchedule, createStream, createRecurringPayment) are done
 - [x] `CreateStreamForm` component
 - [x] `StreamCard` component
 - [x] `StreamDashboard` component

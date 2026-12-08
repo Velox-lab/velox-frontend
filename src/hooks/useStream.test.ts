@@ -9,12 +9,17 @@ const SENDER = 'G_SENDER';
 const CONNECTED_WALLET = 'G_CONNECTED_WALLET';
 
 function makeClient(): jest.Mocked<
-  Pick<VeloxClient, 'getStream' | 'withdrawFromStream' | 'cancelStream'>
+  Pick<
+    VeloxClient,
+    'getStream' | 'withdrawFromStream' | 'cancelStream' | 'pauseStream' | 'resumeStream'
+  >
 > {
   return {
     getStream: jest.fn(),
     withdrawFromStream: jest.fn(),
     cancelStream: jest.fn(),
+    pauseStream: jest.fn(),
+    resumeStream: jest.fn(),
   };
 }
 
@@ -142,6 +147,78 @@ describe('useStream', () => {
     });
 
     expect(result.current.error).toBe('not the sender');
+  });
+
+  it('pause() calls pauseStream then refetches', async () => {
+    const client = makeClient();
+    client.getStream
+      .mockResolvedValueOnce(makeStream({ status: 'active' }))
+      .mockResolvedValueOnce(makeStream({ status: 'paused' }));
+    client.pauseStream.mockResolvedValue('tx_hash');
+    const { result } = renderHook(() =>
+      useStream(STREAM_ID, CONNECTED_WALLET, client as unknown as VeloxClient)
+    );
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.pause();
+    });
+
+    expect(client.pauseStream).toHaveBeenCalledWith(STREAM_ID, CONNECTED_WALLET);
+    expect(result.current.stream?.status).toBe('paused');
+    expect(result.current.isPausing).toBe(false);
+  });
+
+  it('pause() sets an error on failure', async () => {
+    const client = makeClient();
+    client.getStream.mockResolvedValue(makeStream());
+    client.pauseStream.mockRejectedValue(new Error('not the sender'));
+    const { result } = renderHook(() =>
+      useStream(STREAM_ID, CONNECTED_WALLET, client as unknown as VeloxClient)
+    );
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.pause();
+    });
+
+    expect(result.current.error).toBe('not the sender');
+  });
+
+  it('resume() calls resumeStream then refetches', async () => {
+    const client = makeClient();
+    client.getStream
+      .mockResolvedValueOnce(makeStream({ status: 'paused' }))
+      .mockResolvedValueOnce(makeStream({ status: 'active' }));
+    client.resumeStream.mockResolvedValue('tx_hash');
+    const { result } = renderHook(() =>
+      useStream(STREAM_ID, CONNECTED_WALLET, client as unknown as VeloxClient)
+    );
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.resume();
+    });
+
+    expect(client.resumeStream).toHaveBeenCalledWith(STREAM_ID, CONNECTED_WALLET);
+    expect(result.current.stream?.status).toBe('active');
+    expect(result.current.isResuming).toBe(false);
+  });
+
+  it('resume() sets an error on failure', async () => {
+    const client = makeClient();
+    client.getStream.mockResolvedValue(makeStream({ status: 'paused' }));
+    client.resumeStream.mockRejectedValue(new Error('stream is not paused'));
+    const { result } = renderHook(() =>
+      useStream(STREAM_ID, CONNECTED_WALLET, client as unknown as VeloxClient)
+    );
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.resume();
+    });
+
+    expect(result.current.error).toBe('stream is not paused');
   });
 
   it('refresh() re-fetches the stream', async () => {

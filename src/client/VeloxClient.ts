@@ -206,6 +206,24 @@ export class VeloxClient {
   }
 
   /**
+   * Call pause_stream() on a PaymentStream contract. Returns the transaction hash.
+   * signerPublicKey must be the stream's sender — only they can pause; the
+   * contract itself enforces this and rejects any other signer.
+   */
+  async pauseStream(streamId: string, signerPublicKey: string): Promise<TxHash> {
+    return this.invokeContract(streamId, 'pause_stream', [], signerPublicKey);
+  }
+
+  /**
+   * Call resume_stream() on a PaymentStream contract. Returns the transaction hash.
+   * signerPublicKey must be the stream's sender — only they can resume; the
+   * contract itself enforces this and rejects any other signer.
+   */
+  async resumeStream(streamId: string, signerPublicKey: string): Promise<TxHash> {
+    return this.invokeContract(streamId, 'resume_stream', [], signerPublicKey);
+  }
+
+  /**
    * Fetch all streams where the address is the sender or the recipient, from
    * VeloxRegistry. A stream that cannot be read (e.g. a stale or malformed
    * registry entry) is left out rather than failing the whole list.

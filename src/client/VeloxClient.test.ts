@@ -390,6 +390,8 @@ describe('VeloxClient', () => {
   describe.each([
     ['withdrawFromStream', STREAM_ID] as const,
     ['cancelStream', STREAM_ID] as const,
+    ['pauseStream', STREAM_ID] as const,
+    ['resumeStream', STREAM_ID] as const,
     ['cancelSchedule', SCHEDULE_ID] as const,
   ])('%s', (methodName, contractId) => {
     it('builds, signs, submits and returns the tx hash on success', async () => {
