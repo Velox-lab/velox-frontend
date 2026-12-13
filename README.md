@@ -95,7 +95,7 @@ A form for setting up fixed-interval recurring payments. Validates intervals, am
 ---
 
 #### `<RecurringPaymentList />`
-Lists recurring payment schedules with recipient, amount per interval, next payment time, and status. Pure render, same rule as every other component here — it takes the schedules it shows as a prop rather than fetching them by wallet address itself (that's `useScheduleList`'s job, paired with `VeloxClient.getSchedulesByAddress`).
+Lists recurring payment schedules with recipient, amount per interval, next payment time, status, and payment progress (`paymentsMade` out of `totalPayments`, or "(unlimited)" when uncapped). Pure render, same rule as every other component here — it takes the schedules it shows as a prop rather than fetching them by wallet address itself (that's `useScheduleList`'s job, paired with `VeloxClient.getSchedulesByAddress`).
 
 **Props:**
 - `schedules` — `Schedule[]`

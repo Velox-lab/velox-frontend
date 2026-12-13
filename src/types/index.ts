@@ -26,6 +26,9 @@ export interface Schedule {
   intervalSeconds: number;
   nextPaymentTime: number;
   status: ScheduleStatus;
+  /** 0 means unlimited — the schedule runs until cancelled. */
+  totalPayments: number;
+  paymentsMade: number;
 }
 
 export interface WalletState {

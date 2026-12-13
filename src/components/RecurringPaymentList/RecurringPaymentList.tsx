@@ -109,6 +109,12 @@ function RecurringPaymentRow({ schedule, code }: { schedule: Schedule; code: str
           ? `Next: ${formatTimestamp(schedule.nextPaymentTime)}`
           : '—'}
       </span>
+
+      <span className="velox-schedule-list__progress">
+        {schedule.totalPayments > 0
+          ? `${schedule.paymentsMade} / ${schedule.totalPayments} payments`
+          : `${schedule.paymentsMade} payments (unlimited)`}
+      </span>
     </>
   );
 }

@@ -45,6 +45,8 @@ interface RawScheduleInfo {
   interval: bigint;
   next_payment_time: bigint;
   status: string[] | string;
+  total_payments: number;
+  payments_made: number;
 }
 
 /** VeloxRegistry's StreamEntry, decoded. */
@@ -263,6 +265,8 @@ export class VeloxClient {
       intervalSeconds: Number(info.interval),
       nextPaymentTime: Number(info.next_payment_time),
       status: parseScheduleStatus(info.status),
+      totalPayments: Number(info.total_payments),
+      paymentsMade: Number(info.payments_made),
     };
   }
 

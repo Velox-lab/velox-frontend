@@ -411,6 +411,13 @@
   white-space: nowrap;
 }
 
+.velox-schedule-list__progress {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--velox-color-text-muted);
+  white-space: nowrap;
+}
+
 /* ── CreateStreamForm ─────────────────────────────────────────────────────── */
 
 .velox-create-stream-form {

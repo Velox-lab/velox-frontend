@@ -12,6 +12,8 @@ function makeSchedule(overrides: Partial<Schedule>): Schedule {
     intervalSeconds: 604_800,
     nextPaymentTime: 1_700_000_000,
     status: 'active',
+    totalPayments: 0,
+    paymentsMade: 3,
     ...overrides,
   };
 }

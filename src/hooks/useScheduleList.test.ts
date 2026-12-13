@@ -17,6 +17,8 @@ function makeSchedule(scheduleId: string): Schedule {
     intervalSeconds: 604_800,
     nextPaymentTime: 2000,
     status: 'active',
+    totalPayments: 0,
+    paymentsMade: 0,
   };
 }
 

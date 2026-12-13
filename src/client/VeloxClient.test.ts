@@ -14,6 +14,7 @@ const SENDER = StellarSdk.Keypair.random().publicKey();
 const RECIPIENT = StellarSdk.Keypair.random().publicKey();
 
 const u64 = (n: number) => StellarSdk.nativeToScVal(BigInt(n), { type: 'u64' });
+const u32 = (n: number) => StellarSdk.nativeToScVal(n, { type: 'u32' });
 const i128 = (n: bigint) => StellarSdk.nativeToScVal(n, { type: 'i128' });
 const statusVal = (name: string) =>
   StellarSdk.nativeToScVal([StellarSdk.nativeToScVal(name, { type: 'symbol' })]);
@@ -187,6 +188,8 @@ describe('VeloxClient', () => {
         interval: u64(604_800),
         next_payment_time: u64(1_604_800),
         status: statusVal('Cancelled'),
+        total_payments: u32(12),
+        payments_made: u32(5),
       });
       mockSimulation(simulateSuccess(retval));
 
@@ -201,6 +204,8 @@ describe('VeloxClient', () => {
         intervalSeconds: 604_800,
         nextPaymentTime: 1_604_800,
         status: 'cancelled',
+        totalPayments: 12,
+        paymentsMade: 5,
       });
     });
   });
@@ -302,6 +307,8 @@ describe('VeloxClient', () => {
           interval: u64(604_800),
           next_payment_time: u64(1_604_800),
           status: statusVal('Active'),
+          total_payments: u32(0),
+          payments_made: u32(3),
         })
       );
     }

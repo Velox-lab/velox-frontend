@@ -12,6 +12,8 @@ function makeSchedule(overrides: Partial<Schedule> = {}): Schedule {
     intervalSeconds: 604_800,
     nextPaymentTime: 1_700_000_000,
     status: 'active',
+    totalPayments: 0,
+    paymentsMade: 3,
     ...overrides,
   };
 }
@@ -58,6 +60,24 @@ describe('RecurringPaymentList', () => {
     render(<RecurringPaymentList schedules={[makeSchedule({ status: 'cancelled' })]} />);
     expect(screen.queryByText(/Next: /)).not.toBeInTheDocument();
     expect(screen.getByText('—')).toBeInTheDocument();
+  });
+
+  it('shows payments made out of the total for a capped schedule', () => {
+    render(
+      <RecurringPaymentList
+        schedules={[makeSchedule({ totalPayments: 12, paymentsMade: 5 })]}
+      />
+    );
+    expect(screen.getByText('5 / 12 payments')).toBeInTheDocument();
+  });
+
+  it('shows payments made as unlimited when the schedule has no payment cap', () => {
+    render(
+      <RecurringPaymentList
+        schedules={[makeSchedule({ totalPayments: 0, paymentsMade: 7 })]}
+      />
+    );
+    expect(screen.getByText('7 payments (unlimited)')).toBeInTheDocument();
   });
 
   it('falls back to a truncated token address when no asset code is given', () => {
